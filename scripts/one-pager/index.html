@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fort Worth DAO · One-Pager</title>
+<!--
+  Source for public/fort-worth-dao-1-pager.pdf.
+  Regenerate with: pnpm build:one-pager
+  Keep copy timeless: no event dates, years, or headcounts that go stale.
+  Live details belong on fwtx.city and hack.fwtx.city.
+
+  Brand rules for this page:
+  - Navy surfaces, one accent (cyan). Amber only for the mission highlight,
+    numbers, and the closing ask.
+  - Teko for headings, Plus Jakarta Sans for body, JetBrains Mono for labels and URLs.
+  - One card style everywhere.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Teko:wght@500;600&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0; }
+  :root {
+    --bg: #0A0F1C;
+    --surface: #111A2E;
+    --surface-2: #0D1526;
+    --line: rgba(148, 163, 184, 0.2);
+    --accent: #22D3EE;
+    --accent-soft: rgba(34, 211, 238, 0.1);
+    --highlight: #FBBF24;
+    --ink: #F8FAFC;
+    --body: #CBD5E1;
+    --muted: #8B9AB0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 8.5in; height: 11in;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  body {
+    background: var(--bg);
+    color: var(--body);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 7.8pt;
+    line-height: 1.4;
+  }
+  .page {
+    width: 8.5in; height: 11in; overflow: hidden;
+    padding: 0.34in 0.45in 0.3in;
+    display: flex; flex-direction: column; gap: 0.1in;
+    background: radial-gradient(ellipse 70% 30% at 85% 0%, rgba(34, 211, 238, 0.1), transparent 70%), var(--bg);
+  }
+
+  h1, h2, h3 { font-family: "Teko", sans-serif; font-weight: 600; color: var(--ink); line-height: 0.95; }
+  strong { color: var(--ink); font-weight: 700; }
+  .label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 6.4pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* header */
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header img { height: 0.42in; filter: invert(1) brightness(1.15); margin-left: -0.07in; }
+  .status { text-align: right; font-size: 6.6pt; color: var(--muted); line-height: 1.5; }
+  .status strong { color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; font-size: 6.8pt; }
+
+  /* hero + mission */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0.3in; align-items: end; }
+  .hero h1 { font-size: 46pt; }
+  .hero h1 span { color: var(--accent); }
+  .hero .tagline { font-family: "Teko", sans-serif; font-weight: 500; font-size: 14pt; color: var(--body); line-height: 1.05; margin-top: 2px; }
+  .hero p.intro { font-size: 7.8pt; padding-bottom: 3px; }
+
+  .mission {
+    border-left: 3px solid var(--highlight);
+    padding: 0.06in 0 0.06in 0.14in;
+    font-size: 10.4pt; font-weight: 600; line-height: 1.3; color: var(--ink); white-space: nowrap;
+  }
+  .mission span { color: var(--highlight); }
+
+  /* model strip */
+  .model { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+  .model div { padding: 6px 10px; }
+  .model div + div { border-left: 1px solid var(--line); }
+  .model b { font-family: "Teko", sans-serif; font-weight: 600; font-size: 13pt; color: var(--ink); line-height: 1; display: block; }
+  .model b i { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; color: var(--accent); margin-right: 5px; vertical-align: 2px; }
+  .model small { font-size: 6.8pt; color: var(--muted); }
+
+  /* cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent);
+    border-radius: 8px; padding: 0.1in 0.14in;
+  }
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .icon {
+    width: 0.28in; height: 0.28in; flex: none; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(34, 211, 238, 0.35);
+  }
+  .icon svg { width: 0.16in; height: 0.16in; }
+  .card h2 { font-size: 17pt; }
+  .card .label { margin-bottom: 1px; }
+  .lede { font-size: 7.7pt; margin-bottom: 6px; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  li { position: relative; padding-left: 10px; font-size: 7.4pt; line-height: 1.38; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.56em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+  /* education: full width */
+  .edu { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0.2in; }
+  .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .track { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 7px; }
+  .track b { font-family: "Teko", sans-serif; font-size: 12.5pt; font-weight: 600; color: var(--ink); display: block; line-height: 1; }
+  .track small { display: block; font-size: 6.8pt; line-height: 1.32; color: var(--body); margin-top: 3px; }
+  .outcomes { border-left: 1px solid var(--line); padding-left: 0.2in; }
+  .outcomes h3 { font-size: 13pt; margin: 1px 0 6px; }
+  .outcomes ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; counter-reset: o; }
+  .outcomes ol li { padding-left: 0; counter-increment: o; }
+  .outcomes ol li::before { display: none; }
+  .outcomes ol li strong { display: block; font-size: 7.6pt; }
+  .outcomes ol li strong::before { content: "0" counter(o) "  "; font-family: "JetBrains Mono", monospace; font-size: 6.4pt; color: var(--accent); }
+  .outcomes ol li span { font-size: 6.9pt; color: var(--muted); display: block; line-height: 1.32; }
+
+  .served {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; white-space: nowrap;
+    border-top: 1px solid var(--line); padding-top: 7px;
+  }
+  .served .label { color: var(--muted); margin-right: 4px; letter-spacing: 0.1em; }
+  .served .label b { color: var(--accent); font-weight: 700; }
+  .chip {
+    font-size: 6.6pt; font-weight: 600; color: var(--ink);
+    border: 1px solid rgba(34, 211, 238, 0.35); background: var(--accent-soft);
+    border-radius: 999px; padding: 1px 8px;
+  }
+
+  /* three programs */
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.12in; }
+  .trio .card { display: flex; flex-direction: column; }
+  .trio .card h2 { font-size: 15pt; white-space: nowrap; }
+  .trio .card-head { gap: 7px; }
+  .url { margin-top: auto; padding-top: 7px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 8pt; color: var(--accent); }
+
+  .fields { display: grid; grid-template-columns: auto 1fr; gap: 3px 6px; align-items: baseline; margin-bottom: 6px; }
+  .fields dt {
+    font-family: "JetBrains Mono", monospace; font-size: 6.2pt; font-weight: 700; color: var(--accent);
+    border: 1px solid rgba(34, 211, 238, 0.35); background: var(--accent-soft); border-radius: 4px; padding: 0 4px;
+  }
+  .fields dd { font-size: 7.2pt; line-height: 1.3; }
+
+  /* trust + funding */
+  .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in; }
+  .lower .card { border-top-color: var(--line); border-top-width: 1px; background: var(--surface-2); }
+  .lower h3 { font-size: 13.5pt; margin: 1px 0 6px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .facts b { display: block; font-size: 7.2pt; color: var(--ink); }
+  .facts span { display: block; font-size: 6.7pt; color: var(--muted); line-height: 1.32; }
+  .bars { display: flex; flex-direction: column; gap: 4px; }
+  .bar { display: grid; grid-template-columns: 0.36in 1fr; align-items: center; gap: 6px; }
+  .bar .pct { font-family: "Teko", sans-serif; font-weight: 600; font-size: 13pt; color: var(--highlight); line-height: 1; }
+  .bar .name { font-size: 6.9pt; line-height: 1.2; }
+  .bar .rail { height: 3px; border-radius: 3px; background: rgba(148, 163, 184, 0.15); margin-top: 3px; }
+  .bar .rail i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+  /* ask */
+  .ask {
+    margin-top: auto;
+    display: grid; grid-template-columns: 1.7fr repeat(3, 1fr); gap: 0.15in; align-items: center;
+    border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 8px; padding: 0.1in 0.16in;
+    background: rgba(251, 191, 36, 0.06);
+  }
+  .ask h3 { font-size: 15pt; white-space: nowrap; }
+  .ask h3 span { color: var(--highlight); }
+  .ask p { font-size: 6.9pt; margin-top: 2px; }
+  .ask .way .label { color: var(--muted); font-size: 6pt; }
+  .ask .way a { display: block; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 8.2pt; }
+  footer { display: flex; justify-content: space-between; font-size: 6.2pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <img src="../../src/assets/logo.png" alt="FWTX DAO">
+    <div class="status">
+      <strong>501(c)(3) Nonprofit</strong><br>
+      <span class="mono">Fort Worth DAO LCA · EIN 41-2815082 · Est. 2023</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Fort Worth <span>DAO</span></h1>
+      <p class="tagline">Empowering the future of civic innovation across Tarrant County &amp; North Texas.</p>
+    </div>
+    <p class="intro">
+      Fort Worth DAO is a member-governed Web3 community and education-focused nonprofit advancing
+      <strong>data and digital sovereignty</strong>. We turn curiosity about emerging technology into real
+      skills, real jobs, and public-interest tools — built in the open, governed by our members, and
+      rooted in Fort Worth.
+    </p>
+  </section>
+
+  <p class="mission">
+    <span>Generate economic mobility and generational change</span> through cyber workforce development.
+  </p>
+
+  <section class="model" aria-label="Our model">
+    <div><b><i>01</i>Learn</b><small>Free roundtables &amp; workshops</small></div>
+    <div><b><i>02</i>Build</b><small>Hackathons, bounties, open source</small></div>
+    <div><b><i>03</i>Get Hired</b><small>Talent network &amp; employers</small></div>
+    <div><b><i>04</i>Give Back</b><small>Mentor, govern, reinvest</small></div>
+  </section>
+
+  <!-- Education -->
+  <article class="card edu">
+    <div>
+      <div class="card-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></div>
+        <div><p class="label">ExLENT Model</p><h2>Education</h2></div>
+      </div>
+      <p class="lede">Experiential Learning for Emerging &amp; Novel Technologies: hands-on pathways, co-designed with industry, academic, and civic partners, that meet every learner where they are.</p>
+      <div class="tracks">
+        <div class="track"><b>Beginnings</b><small>First exposure through free weekly roundtables and workshops.</small></div>
+        <div class="track"><b>Explorations</b><small>Project-based skill building with mentors and open source.</small></div>
+        <div class="track"><b>Pivots</b><small>Career changers retooling for cyber, AI, and digital assets.</small></div>
+      </div>
+    </div>
+    <div class="outcomes">
+      <p class="label">Accountable for results</p>
+      <h3>Outcomes We Measure</h3>
+      <ol>
+        <li><strong>Measurable skill gains</strong><span>Documented progress at every track.</span></li>
+        <li><strong>Credential attainment</strong><span>Industry-recognized certifications.</span></li>
+        <li><strong>Workforce placement</strong><span>Learners into jobs, internships, and new roles.</span></li>
+        <li><strong>Effectiveness in serving employers</strong><span>Partners who hire, return, and shape what we teach.</span></li>
+      </ol>
+    </div>
+    <div class="served">
+      <span class="label">Serving · <b>Tarrant County &amp; North Texas</b></span>
+      <span class="chip">Adult</span>
+      <span class="chip">Dislocated Worker</span>
+      <span class="chip">Youth</span>
+      <span class="chip">Veterans</span>
+      <span class="chip">Adult Education</span>
+      <span class="chip">Vocational Rehabilitation</span>
+    </div>
+  </article>
+
+  <section class="trio">
+
+    <article class="card">
+      <div class="card-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h2>Public &amp; Societal Impact</h2>
+      </div>
+      <p class="lede">Public-interest technology anyone can use, inspect, and build on.</p>
+      <ul>
+        <li><strong>Civic Innovation Lab:</strong> open-source tools, from news across all 254 Texas counties to nonprofit fiscal transparency.</li>
+        <li><strong>Innovation bounties</strong> bring real community challenges to local builders.</li>
+        <li>A public constitution and onchain governance.</li>
+        <li>Focus: convergent tech, AI, autonomous systems, and reindustrialization.</li>
+      </ul>
+      <span class="url">innovate.fwtx.city →</span>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/></svg></div>
+        <h2>Deep Technology Careers</h2>
+      </div>
+      <p class="lede">Pathways into the deep-tech jobs that secure and rebuild our economy.</p>
+      <dl class="fields">
+        <dt>CY</dt><dd><strong>Cybersecurity</strong>: IT security, digital-asset governance, runtime protection</dd>
+        <dt>AE</dt><dd><strong>Advanced Engineering</strong></dd>
+        <dt>SI</dt><dd><strong>Superintelligence</strong></dd>
+        <dt>AM</dt><dd><strong>Advanced &amp; Additive Manufacturing</strong></dd>
+      </dl>
+      <ul>
+        <li><strong>Fort Worth Talent Network</strong> connects trained builders with employers across Tarrant County and North Texas.</li>
+      </ul>
+      <span class="url">talent.fwtx.city →</span>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+        <h2>HackFW</h2>
+      </div>
+      <p class="lede"><strong>Fort Worth's Innovation Flywheel:</strong> a recurring month-long virtual hackathon ending in an in-person Demo Day.</p>
+      <ul>
+        <li>Real-world challenges from industry and civic partners.</li>
+        <li>Data engineering, software, AI, and emerging tech.</li>
+        <li>Sponsors meet motivated talent, and their next hires.</li>
+      </ul>
+      <span class="url">hack.fwtx.city →</span>
+    </article>
+
+  </section>
+
+  <section class="lower">
+    <div class="card">
+      <p class="label">Accountable by design</p>
+      <h3>Structure &amp; Governance</h3>
+      <div class="facts">
+        <div><b>501(c)(3) nonprofit</b><span>Educational and charitable purposes; gifts tax-deductible as permitted by law.</span></div>
+        <div><b>Colorado cooperative (LCA)</b><span>A democratic structure that puts community benefit ahead of profit.</span></div>
+        <div><b>Member-governed</b><span>Governing Council with a member-elected Chair; Patron Members vote.</span></div>
+        <div><b>Open rules</b><span>Robert's Rules, a public constitution, and an onchain DAO on Base.</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="label">Where support goes</p>
+      <h3>Every Dollar Builds Talent</h3>
+      <div class="bars">
+        <div class="bar"><span class="pct">40%</span><div><div class="name">Free community education events &amp; workshops</div><div class="rail"><i style="width:40%"></i></div></div></div>
+        <div class="bar"><span class="pct">30%</span><div><div class="name">Open-source tools &amp; public resources</div><div class="rail"><i style="width:30%"></i></div></div></div>
+        <div class="bar"><span class="pct">20%</span><div><div class="name">Innovation bounties &amp; community grants</div><div class="rail"><i style="width:20%"></i></div></div></div>
+        <div class="bar"><span class="pct">10%</span><div><div class="name">Operations &amp; infrastructure</div><div class="rail"><i style="width:10%"></i></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <div>
+      <h3>Invest in <span>Fort Worth's builders.</span></h3>
+      <p>Sponsor as a Community Partner, Workforce Builder, Ecosystem Partner, or Innovation Leader.</p>
+    </div>
+    <div class="way"><p class="label">Donate</p><a href="https://fwtx.city/donate">fwtx.city/donate</a></div>
+    <div class="way"><p class="label">Sponsor &amp; Partner</p><a href="mailto:community@fwtx.city">community@fwtx.city</a></div>
+    <div class="way"><p class="label">Join the DAO</p><a href="https://dao.fwtx.city">dao.fwtx.city</a></div>
+  </section>
+
+  <footer class="mono">
+    <span>fwtx.city</span>
+    <span>Contributions are tax-deductible to the extent permitted by law.</span>
+  </footer>
+
+</div>
+</body>
+</html>
