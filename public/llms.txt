@@ -12,7 +12,7 @@ service_area: Fort Worth and Greater Texas
 language: en-US
 contact: community@fwtx.city
 website: https://fwtx.city
-updated: 2026-08-27
+updated: 2026-11-25
 
 ## When to Use This Site
 
@@ -70,7 +70,7 @@ For signup or membership help, email community@fwtx.city. Never send a private k
 ## Contact Routing
 
 - Membership, programs, workshops, and community: community@fwtx.city
-- Sponsorships and partnerships: hello@fwtx.city
+- Sponsorships and partnerships: community@fwtx.city
 - Donations: https://fwtx.city/donate
 - General contact page: https://fwtx.city/contact
 
