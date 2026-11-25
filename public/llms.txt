@@ -65,7 +65,7 @@ For signup or membership help, email community@fwtx.city. Never send a private k
 - [Discord](https://discord.gg/SY2BNKrbqS): Public community server.
 - [Onchain DAO](https://app.aragon.org/dao/base-mainnet/0xCA1726313108af31C3482630062fFa2D511096FD): Public Aragon organization on Base.
 - [Full Constitution PDF](https://fwtx.city/constitution.pdf): Downloadable constitution document.
-- [Fort Worth DAO One-Pager](https://fwtx.city/fort-worth-dao-1-pager.pdf): Concise organizational overview.
+- [Fort Worth DAO One-Pager](https://fwtx.city/fort-worth-dao-1-pager.pdf): One-page overview of mission, Education (ExLENT), Public & Societal Impact, Deep Technology Careers, HackFW, measured outcomes, governance, and ways to support.
 
 ## Contact Routing
 
